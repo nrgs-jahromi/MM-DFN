@@ -9,11 +9,11 @@ DATASET="iemocap"
 echo "${EXP_NO}, ${DATASET}"
 
 OUT_DIR="${WORK_DIR}/outputs/${DATASET}/${EXP_NO}"
-MODEL_DIR="${WORK_DIR}/outputs/iemocap/mmdfn_base/mmdfn_base_6.pkl"
+MODEL_DIR="${WORK_DIR}/outputs/iemocap/mmdfn_base/mmdfn_base_6.pkl" #مسیر ذخیره مدل
 
 LOG_PATH="${WORK_DIR}/logs/${DATASET}"
-if [[ ! -d ${LOG_PATH} ]];then
-    mkdir -p  ${LOG_PATH}
+if [[ ! -d ${LOG_PATH} ]];then # بررسی می‌کند که آیا این پوشه وجود ندارد یا خیر
+    mkdir -p  ${LOG_PATH} # درصورت وجود نداشتن آن را ایجاد میکند
 fi
 
 GCN_LAYERS="16 32"  # [8 ,16, 32, 64]

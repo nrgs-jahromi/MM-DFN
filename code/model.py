@@ -1032,7 +1032,7 @@ class DialogueGNNModel(nn.Module):
                 emotions = torch.cat([emotions_f, emotions_b], dim=-1)
 
         elif self.base_model == 'LSTM':
-            if not self.multi_modal:
+            if not self.multi_modal: #حالت تک مدالیته بودن 
                 U = self.linear_(U)
                 emotions, hidden = self.lstm(U)
 
@@ -1059,7 +1059,7 @@ class DialogueGNNModel(nn.Module):
                     U_p = U_p_.transpose(0, 1)
                     emotions = emotions + self.speaker_weights[2] * U_p
 
-            else:
+            else: #رابطه 1 
                 if 'a' in self.modals:
                     # (21.32,200)
                     U_a = self.linear_a(U_a)
@@ -1098,7 +1098,7 @@ class DialogueGNNModel(nn.Module):
 
                     # TODO
 
-                    if self.use_crn_speaker:
+                    if self.use_crn_speaker: #رابطه 2
                         # (32,21,200), (32,21,9)
                         U_, qmask_ = U_v.transpose(0, 1), qmask.transpose(0, 1)
                         U_p_ = torch.zeros(U_.size()[0], U_.size()[1], 200).type(U_v.type())
@@ -1291,7 +1291,7 @@ class DialogueGNNModel(nn.Module):
                 emotions_feat = self.dropout_(emotions_feat)
                 emotions_feat = nn.ReLU()(emotions_feat)
                 log_prob = F.log_softmax(self.smax_fc(emotions_feat), 1)
-        elif self.graph_type in ['GF', 'GF2', 'GDF']:
+        elif self.graph_type in ['GF', 'GF2', 'GDF']: #فرستادن ویژگی‌ها به گراف
             # (1473,300*3)
             emotions_feat = self.graph_model(features_a, features_v, features_l, seq_lengths, qmask, test_label)
             if test_label:

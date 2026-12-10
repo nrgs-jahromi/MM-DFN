@@ -119,7 +119,8 @@ class MM_GCN(nn.Module):
         else:
             return F.softmax(self.final_fc(features), dim=-1)
 
-    def create_big_adj(self, a, v, l, dia_len, modals, modal_weight=1.0):
+        #این تابع، گراف کامل مکالمه را بر اساس دو قاعده‌ای که در بخش ۲.۲.۱ مقاله آمده می‌سازد:   
+    def create_big_adj(self, a, v, l, dia_len, modals, modal_weight=1.0): 
         modal_num = len(modals)
         all_length = l.shape[0] if len(l) != 0 else a.shape[0] if len(a) != 0 else v.shape[0]
         adj = torch.zeros((modal_num * all_length, modal_num * all_length)).cuda()
@@ -140,7 +141,7 @@ class MM_GCN(nn.Module):
             for j, x in enumerate(features):
                 if j < 0:
                     sub_adj = torch.zeros((dia_len[i], dia_len[i])) + torch.eye(dia_len[i])
-                else:
+                else: #یال‌های درون‌مدالیته‌ای
                     sub_adj = torch.zeros((dia_len[i], dia_len[i]))
                     temp = x[start:start + dia_len[i]]
                     vec_length = torch.sqrt(torch.sum(temp.mul(temp), dim=1))
@@ -157,7 +158,7 @@ class MM_GCN(nn.Module):
                     n_start = start + all_length * n
                     if m == n:
                         adj[m_start:m_start + dia_len[i], n_start:n_start + dia_len[i]] = sub_adjs[m]
-                    else:
+                    else: #یال‌های بین‌مدالیته‌ای
                         modal1 = features[m][start:start + dia_len[i]]  # length, dim
                         modal2 = features[n][start:start + dia_len[i]]
                         normed_modal1 = modal1.permute(1, 0) / torch.sqrt(torch.sum(modal1.mul(modal1), dim=1))  # dim, length
